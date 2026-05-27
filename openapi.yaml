@@ -1,0 +1,47 @@
+swagger: "2.0"
+info:
+  title: mra-agent-api
+  version: "1.0"
+schemes:
+  - https
+paths:
+  /ask:
+    options:
+      operationId: askCORS
+      x-google-backend:
+        address: https://mra-agent-api-dd3ikz7fnq-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://mra-agent-api-dd3ikz7fnq-uc.a.run.app
+        deadline: 30.0
+      responses:
+        "200":
+          description: CORS
+    post:
+      operationId: askResearch
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      x-google-backend:
+        address: https://mra-agent-api-dd3ikz7fnq-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://mra-agent-api-dd3ikz7fnq-uc.a.run.app
+        deadline: 600.0
+      responses:
+        "200":
+          description: Success
+  /health:
+    get:
+      operationId: healthCheck
+      x-google-backend:
+        address: https://mra-agent-api-dd3ikz7fnq-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://mra-agent-api-dd3ikz7fnq-uc.a.run.app
+        deadline: 10.0
+      responses:
+        "200":
+          description: Health OK
